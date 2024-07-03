@@ -17,7 +17,7 @@ Possible values: [supported languages](https://github.com/Suiranoil/SkinRestorer
 
 ## `fetchSkinOnFirstJoin`
 Description: whether to fetch skin from Mojang on first player join or after skin reset. Only works on offline/insecure servers.\
-Default: true\
+Default: `true`\
 Possible values: `true|false`
 
 ## `proxy`
