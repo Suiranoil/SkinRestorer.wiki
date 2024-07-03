@@ -1,4 +1,4 @@
-Config is stored at `config\skinrestorer\config.json` and is generated after first launch.
+Config is stored at `./config/skinrestorer/config.json` and is generated after first launch.
 
 It has following format:
 ```json
