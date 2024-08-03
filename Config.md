@@ -26,5 +26,5 @@ Possible values: any string in format `hostname:port`
 
 ## `requestTimeout`
 Description: maximum time that a request for skin can take in **seconds**.\
-Default: `30`\
+Default: `10`\
 Possible values: any positive integer (e.g. > 0)
