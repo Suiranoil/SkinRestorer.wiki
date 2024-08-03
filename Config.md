@@ -13,7 +13,7 @@ It has following format:
 ## `language`
 Description: language that is user on server and displayed for players that dont have the mod installed.\
 Default: `en_us`\
-Possible values: [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21-architectury/common/src/main/resources/assets/skinrestorer/lang)
+Possible values: [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21-multiloader/common/src/main/resources/assets/skinrestorer/lang)
 
 ## `fetchSkinOnFirstJoin`
 Description: whether to fetch skin from Mojang on first player join or after skin reset. Only works on offline/insecure servers.\
