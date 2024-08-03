@@ -6,7 +6,7 @@ It has following format:
   "language": "en_us",
   "fetchSkinOnFirstJoin": true,
   "proxy": "",
-  "requestTimeout": 30
+  "requestTimeout": 10
 }
 ```
 
