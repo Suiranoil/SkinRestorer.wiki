@@ -16,9 +16,14 @@ Default: `en_us`\
 Possible values: [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21-multiloader/common/src/main/resources/assets/skinrestorer/lang)
 
 ## `fetchSkinOnFirstJoin`
-Description: whether to fetch skin from Mojang on first player join or after skin reset. Only works on offline/insecure servers.\
+Description: whether to fetch skin on first player join or after skin reset based on their username. Only works on offline/insecure servers.\
 Default: `true`\
-Possible values: `true|false`
+Possible values: `true`, `false`
+
+## `firstJoinSkinProvider`
+Description: provider for fetching skin on first player join or after skin reset.\
+Default: `MOJANG`\
+Possible values: `MOJANG`, `ELY.BY` (`mojang`, `ely.by`, `ELY_BY`, `ely_by`)
 
 ## `proxy`
 Description: an address to a proxy server used to make http requests.\
