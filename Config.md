@@ -21,7 +21,7 @@ Default: `true`\
 Possible values: `true`, `false`
 
 ## `firstJoinSkinProvider`
-Description: provider for fetching skin on first player join or after skin reset.\
+Description: defines which skin provider to use when option [`fetchSkinOnFirstJoin`](https://github.com/Suiranoil/SkinRestorer/wiki/Config#fetchskinonfirstjoin) is set to `true`.\
 Default: `MOJANG`\
 Possible values: `MOJANG`, `ELY.BY` (`mojang`, `ely.by`, `ELY_BY`, `ely_by`)
 
