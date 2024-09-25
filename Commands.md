@@ -48,7 +48,7 @@ Refetch and reapply the currently applied skins.
 ```
 
 - **Parameters**
-    - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is applied to the player executing the command.
+    - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is refreshed for the player executing the command.
 
 # `skin clear`
 
@@ -59,7 +59,7 @@ Remove the currently applied skins.
 ```
 
 - **Parameters**
-    - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is applied to the player executing the command.
+    - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is cleared for the player executing the command.
 
 # `skin reset`
 
@@ -72,4 +72,4 @@ If [automatic skin fetching](https://github.com/Suiranoil/SkinRestorer/wiki/Conf
 ```
 
 - **Parameters**
-    - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is applied to the player executing the command.
+    - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is reset for the player executing the command.
