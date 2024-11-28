@@ -83,6 +83,12 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 
 ## `providers.mineskin`
 
+- **Additional fields**
+  - `apiKey`
+    - **Description**: Specifies the API key for requests to the Mineskin API.
+    - **Default**: `""`
+    - **Possible Values**: Any string.
+
 - **Description**: Configuration for the Mineskin skin provider.
 - **Default**:
   - `enabled`: `true`
