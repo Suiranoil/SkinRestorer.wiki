@@ -1,1 +1,7 @@
-Welcome to the SkinRestorer wiki!
+# SkinRestorer Wiki
+
+Welcome to the official **SkinRestorer** wiki!
+
+## Table of Contents
+- [Commands](#commands)
+- [Configuration](#configuration)
