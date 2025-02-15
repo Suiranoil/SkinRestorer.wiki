@@ -38,7 +38,7 @@ Uses [mineskin api](https://mineskin.org/) under the hood.
 
 - **Parameters**
   - `(classic|slim)`: Type of the skin model (`classic` for Steve model, `slim` for Alex model).
-  - `"<url>"`: URL pointing to the skin image file (ensure it follows Minecraft's skin size and format requirements).
+  - `"<url>"`: URL pointing to the skin image file (ensure it follows Minecraft's skin size and format requirements). **Quotes are mandatory!**
   - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is applied to the player executing the command.
 
 # `skin refresh`
