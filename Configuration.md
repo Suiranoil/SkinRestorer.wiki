@@ -1,23 +1,29 @@
-The configuration file is located at `./config/skinrestorer/config.json` and is generated automatically after the first launch.
+The configuration file is located at `./config/skinrestorer/config.json` and is automatically created after the first launch.
 
 # `language`
 
-- **Description**: Specifies the language used on the server and displayed for players who do not have the mod installed.
+- **Description**: Sets the language used on the server and displayed for players who do not have the mod installed.
 - **Default**: `"en_us"`
-- **Possible values**: Refer to the [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21-multiloader/common/src/main/resources/assets/skinrestorer/lang).
+- **Possible values**: Refer to the [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21.5-multiloader/common/src/main/resources/assets/skinrestorer/lang).
 
 # `refreshSkinOnJoin`
 
-- **Description**: Determines whether the player's skin should be refetched every time they join the server.
+- **Description**: Determines if the player's skin should be refetched every time they join the server.
 - **Default**: `true`
 - **Possible values**: `true` (enabled), `false` (disabled).
+
+# `skinApplyDelayOnJoin`
+
+- **Description**: Sets a delay (**in server ticks**) before applying a saved skin after a player joins. This helps with compatibility with other mods by waiting until the player is fully loaded.
+- **Default**: `0`
+- **Possible values**: Any non-negative number.
 
 # `fetchSkinOnFirstJoin`
 
-- **Description**: Determines whether to fetch the player’s skin upon their first join or after a skin reset based on their username.
+- **Description**: Determines if the server fetches a skin for a player the first time they join (or after a skin reset) based on their username. Only works if no skin is saved yet.
 - **Default**: `true`
 - **Possible values**: `true` (enabled), `false` (disabled).
-- **Note**: This option is only applicable on offline or insecure servers.
+- **Note**: This option is relevant only for offline or insecure servers.
 
 # `firstJoinSkinProvider`
 
@@ -30,14 +36,14 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 
 # `proxy`
 
-- **Description**: Specifies an address for a proxy server that will be used to make HTTP requests.
+- **Description**: Specifies a proxy server address for making HTTP requests.
 - **Possible values**: Any string formatted as `hostname:port`.
 - **Default**: `""`
 - **Example**: `"proxy.example.com:8080"`
 
 # `requestTimeout`
 
-- **Description**: Sets the maximum duration (in seconds) that a request for a skin can take before timing out.
+- **Description**: Sets the maximum duration (**in seconds**) that a request for a skin can take before timing out.
 - **Default**: `10`
 - **Possible values**: Any positive integer.
 
@@ -46,13 +52,13 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 **Provider Fields**:
 
 - `enabled`
-  - **Description**:  Determines whether the skin provider is active. If a provider is disabled (`false`), it will not appear as an option in the [`/skin set`](https://github.com/Suiranoil/SkinRestorer/wiki/Commands#skin-set) command.
+  - **Description**: Determines whether the skin provider is active. If a provider is disabled (`false`), it will not appear as an option in the [`/skin set`](https://github.com/Suiranoil/SkinRestorer/wiki/Commands#skin-set) command.
   - **Possible Values**: `true` (enabled), `false` (disabled).
-  - **Note**: This option cannot be updated without restarting the server.
+  - **Note**: Requires a server restart to apply changes.
 - `name`
   - **Description**: Specifies how the provider is displayed in the [`/skin set`](https://github.com/Suiranoil/SkinRestorer/wiki/Commands#skin-set) command.
   - **Possible Values**: Any non-empty string, except `"empty"`, `"mojang"`, `"ely.by"`, `"web"`.
-  - **Note**: This option cannot be updated without restarting the server.
+  - **Note**: Requires a server restart to apply changes.
 - `cache`
   - **Description**: Specifies the cache settings for the skin provider.
   - **Fields**
