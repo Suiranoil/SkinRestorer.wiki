@@ -14,7 +14,7 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 
 # `skinApplyDelayOnJoin`
 
-- **Description**: Sets a delay (**in server ticks**) before applying a saved skin after a player joins. This helps with compatibility with other mods by waiting until the player is fully loaded.
+- **Description**: Sets a delay (**in server ticks**) before applying a saved skin after a player joins. This may help with compatibility with other mods by waiting until the player is fully loaded.
 - **Default**: `0`
 - **Possible values**: Any non-negative number.
 
