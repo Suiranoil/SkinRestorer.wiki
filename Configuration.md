@@ -4,7 +4,7 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 
 - **Description**: Sets the language used on the server and displayed for players who do not have the mod installed.
 - **Default**: `"en_us"`
-- **Possible values**: Refer to the [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21.5-multiloader/common/src/main/resources/assets/skinrestorer/lang).
+- **Possible values**: Refer to the [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21.6-multiloader/common/src/main/resources/assets/skinrestorer/lang).
 
 # `refreshSkinOnJoin`
 
