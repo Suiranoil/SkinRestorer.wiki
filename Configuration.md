@@ -71,7 +71,7 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 
 ## `providers.mojang`
 
-- **Description**: Configuration for the Mojang skin provider.
+- **Description**: Configuration for the Mojang skin provider. Fetches skins from Mojang's official API by resolving a username to UUID and retrieving the player's profile.
 - **Default**:
   - `enabled`: `true`
   - `name`: `"mojang"`
@@ -80,7 +80,7 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 
 ## `providers.ely_by`
 
-- **Description**: Configuration for the Ely.by skin provider.
+- **Description**: Configuration for the Ely.by skin provider. Fetches skins from the Ely.by skin system API by username.
 - **Default**:
   - `enabled`: `true`
   - `name`: `"ely.by"`
@@ -89,14 +89,14 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 
 ## `providers.mineskin`
 
-- **Description**: Configuration for the Mineskin skin provider.
+- **Description**: Configuration for the Mineskin skin provider. Converts skin image URLs into game skin data using the Mineskin API. Supports both URLs and variant selection (classic/slim).
 - **Additional fields**
   - `apiKey`
     - **Description**: Specifies the API key for requests to the Mineskin API.
-    - **Default**: `""`
     - **Possible Values**: Any string.
 - **Default**:
   - `enabled`: `true`
   - `name`: `"web"`
   - `cache.enabled`: `true`
   - `cache.duration`: `300`
+  - `apiKey`: `""`

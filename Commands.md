@@ -43,18 +43,15 @@ Uses [mineskin api](https://mineskin.org/) under the hood.
 
 # `skin refresh`
 
-Refetch and reapply the currently applied skin.
+Refetch and reapply your currently applied skin.
 
 ```
-/skin refresh [<targets>]
+/skin refresh
 ```
-
-- **Parameters**
-  - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is refreshed for the player executing the command.
 
 # `skin clear`
 
-Remove the currently applied skin.
+Set the skin to an empty state (no skin). This is different from `skin reset` — it sets a special empty skin rather than reverting to the player's original skin.
 
 ```
 /skin clear [<targets>]
@@ -65,7 +62,7 @@ Remove the currently applied skin.
 
 # `skin reset`
 
-Reset to the default skin or remove any custom skin.
+Revert to the player's original skin (from their game profile) and remove the saved custom skin from storage. If the player had no original skin, this will have no effect.
 
 If [automatic skin fetching](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#fetchskinonfirstjoin) is enabled, a new skin will be fetched when the player rejoins the server.
 
