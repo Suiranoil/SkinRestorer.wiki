@@ -1,5 +1,7 @@
 The configuration file is located at `./config/skinrestorer/config.json` and is automatically created after the first launch.
 
+A complete configuration example is provided [below](#full-configuration-example).
+
 # `language`
 
 - **Description**: Sets the language used on the server and displayed for players who do not have the mod installed.
@@ -39,7 +41,6 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
 - **Description**: Specifies a proxy server address for making HTTP requests.
 - **Possible values**: Any string formatted as `hostname:port`.
 - **Default**: `""`
-- **Example**: `"proxy.example.com:8080"`
 
 # `requestTimeout`
 
@@ -100,3 +101,36 @@ The configuration file is located at `./config/skinrestorer/config.json` and is 
   - `cache.enabled`: `true`
   - `cache.duration`: `300`
   - `apiKey`: `""`
+
+# Full Configuration Example {#full-configuration-example}
+
+```json
+{
+  "language": "en_us",
+  "refreshSkinOnJoin": true,
+  "skinApplyDelayOnJoin": 0,
+  "fetchSkinOnFirstJoin": true,
+  "forceFirstJoinSkinFetch": false,
+  "firstJoinSkinProvider": "MOJANG",
+  "proxy": "proxy.example.com:8080",
+  "requestTimeout": 10,
+  "providers": {
+    "mojang": {
+      "enabled": true,
+      "name": "mojang",
+      "cache": {"enabled": true, "duration": 60}
+    },
+    "ely_by": {
+      "enabled": true,
+      "name": "ely.by",
+      "cache": {"enabled": true, "duration": 60}
+    },
+    "mineskin": {
+      "enabled": true,
+      "name": "web",
+      "apiKey": "your_mineskin_api_key_here",
+      "cache": {"enabled": true, "duration": 300}
+    }
+  }
+}
+```
