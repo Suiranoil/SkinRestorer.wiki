@@ -102,7 +102,7 @@ A complete configuration example is provided [below](#full-configuration-example
   - `cache.duration`: `300`
   - `apiKey`: `""`
 
-# Full Configuration Example {#full-configuration-example}
+# Full Configuration Example
 
 ```json
 {
