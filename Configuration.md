@@ -27,6 +27,12 @@ A complete configuration example is provided [below](#full-configuration-example
 - **Possible values**: `true` (enabled), `false` (disabled).
 - **Note**: This option is relevant only for offline or insecure servers.
 
+# `forceFirstJoinSkinFetch`
+
+- **Description**: Forces the server to fetch a skin from [`firstJoinSkinProvider`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#firstjoinskinprovider) even when the server is in online mode (when the player already has an official skin). Only applies when [`firstJoinSkinProvider`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#firstjoinskinprovider) is not set to `MOJANG`.
+- **Default**: `false`
+- **Possible values**: `true` (enabled), `false` (disabled).
+
 # `firstJoinSkinProvider`
 
 - **Description**: Specifies which skin provider to use when [`fetchSkinOnFirstJoin`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#fetchskinonfirstjoin) is set to `true`.
@@ -34,6 +40,7 @@ A complete configuration example is provided [below](#full-configuration-example
 - **Possible values**:
   - `MOJANG` (or `mojang`)
   - `ELY.BY` (or `ely.by`, `ELY_BY`, `ely_by`)
+  - `COLLECTION` (or `collection`)
 - **Note**: This option is case-sensitive.
 
 # `proxy`
@@ -58,7 +65,7 @@ A complete configuration example is provided [below](#full-configuration-example
   - **Note**: Requires a server restart to apply changes.
 - `name`
   - **Description**: Specifies how the provider is displayed in the [`/skin set`](https://github.com/Suiranoil/SkinRestorer/wiki/Commands#skin-set) command.
-  - **Possible Values**: Any non-empty string, except `"empty"`, `"mojang"`, `"ely.by"`, `"web"`.
+  - **Possible Values**: Any non-empty string, except `"empty"`, `"mojang"`, `"ely.by"`, `"web"`, `"collection"`.
   - **Note**: Requires a server restart to apply changes.
 - `cache`
   - **Description**: Specifies the cache settings for the skin provider.
@@ -102,6 +109,26 @@ A complete configuration example is provided [below](#full-configuration-example
   - `cache.duration`: `300`
   - `apiKey`: `""`
 
+## `providers.collection`
+
+- **Description**: Configuration for the Collection skin provider. Allows serving skins from local files or URLs. Uses the Mineskin API under the hood to convert skin files/URLs into game skin data.
+- **Additional fields**
+  - `sources`
+    - **Description**: List of skin sources to use as the collection pool. Skins are randomly selected from this list.
+    - **Possible Values**:
+      - **File source** (local file):
+        - `path`: Path to the skin image file relative to the config directory.
+        - `variant`: Skin variant type. `classic` (standard) or `slim` (slim arms).
+      - **URL source** (remote):
+        - `url`: URL to the skin image.
+        - `variant`: Skin variant type. `classic` (standard) or `slim` (slim arms).
+- **Default**:
+  - `enabled`: `false`
+  - `name`: `"collection"`
+  - `cache.enabled`: `true`
+  - `cache.duration`: `604800`
+  - `sources`: `[]`
+
 # Full Configuration Example
 
 ```json
@@ -130,6 +157,16 @@ A complete configuration example is provided [below](#full-configuration-example
       "name": "web",
       "apiKey": "your_mineskin_api_key_here",
       "cache": {"enabled": true, "duration": 300}
+    },
+    "collection": {
+      "enabled": false,
+      "name": "collection",
+      "sources": [
+        {"path": "skins/steve.png", "variant": "classic"},
+        {"path": "skins/alex.png", "variant": "slim"},
+        {"url": "https://example.com/custom_skin.png", "variant": "classic"}
+      ],
+      "cache": {"enabled": true, "duration": 604800}
     }
   }
 }
