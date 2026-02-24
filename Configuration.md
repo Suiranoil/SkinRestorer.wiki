@@ -36,12 +36,13 @@ A complete configuration example is provided [below](#full-configuration-example
 # `firstJoinSkinProvider`
 
 - **Description**: Specifies which skin provider to use when [`fetchSkinOnFirstJoin`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#fetchskinonfirstjoin) is set to `true`.
-- **Default**: `MOJANG`
+- **Default**: `"mojang"`
 - **Possible values**:
-  - `MOJANG` (or `mojang`)
-  - `ELY.BY` (or `ely.by`, `ELY_BY`, `ely_by`)
-  - `COLLECTION` (or `collection`)
-- **Note**: This option is case-sensitive.
+  - `"mojang"` (or `MOJANG`)
+  - `"ely.by"` (or `ely_by`, `ELY.BY`, `ELY_BY`)
+  - `"collection"` (or `COLLECTION`)
+  - Any [custom provider](#providerscustom) name.
+- **Note**: Built-in provider names (`mojang`, `ely.by`, `collection`) are case-insensitive. Custom provider names are case-sensitive.
 
 # `proxy`
 
@@ -65,7 +66,7 @@ A complete configuration example is provided [below](#full-configuration-example
   - **Note**: Requires a server restart to apply changes.
 - `name`
   - **Description**: Specifies how the provider is displayed in the [`/skin set`](https://github.com/Suiranoil/SkinRestorer/wiki/Commands#skin-set) command.
-  - **Possible Values**: Any non-empty string, except `"empty"`, `"mojang"`, `"ely.by"`, `"web"`, `"collection"`.
+  - **Possible Values**: Any non-empty string, except `"empty"`, `"mojang"`, `"ely.by"`, `"web"`, `"collection"`, `"skinshuffle"`.
   - **Note**: Requires a server restart to apply changes.
 - `cache`
   - **Description**: Specifies the cache settings for the skin provider.
@@ -102,12 +103,16 @@ A complete configuration example is provided [below](#full-configuration-example
   - `apiKey`
     - **Description**: Specifies the API key for requests to the Mineskin API.
     - **Possible Values**: Any string.
+  - `proxyUrlUpload`
+    - **Description**: When enabled, the server downloads the skin image first and uploads it to the Mineskin API, instead of having Mineskin fetch the URL directly. The download will use the configured [`proxy`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#proxy) if set.
+    - **Possible Values**: `true` (enabled), `false` (disabled).
 - **Default**:
   - `enabled`: `true`
   - `name`: `"web"`
   - `cache.enabled`: `true`
   - `cache.duration`: `300`
   - `apiKey`: `""`
+  - `proxyUrlUpload`: `false`
 
 ## `providers.collection`
 
@@ -129,6 +134,71 @@ A complete configuration example is provided [below](#full-configuration-example
   - `cache.duration`: `604800`
   - `sources`: `[]`
 
+## `providers.custom`
+
+- **Description**: A list of custom skin providers. Each entry defines a provider with a specific type. Multiple custom providers can be configured simultaneously.
+- **Default**: `[]`
+- **Note**: Requires a server restart to apply changes.
+
+**Common custom provider fields**:
+
+- `type`
+  - **Description**: Specifies the type of the custom provider.
+  - **Possible Values**: `"yggdrasil"`, `"authlib-injector"`, `"username-url"`.
+- `enabled`
+    - **Description**: Determines whether the custom provider is active.
+    - **Possible Values**: `true` (enabled), `false` (disabled).
+    - **Default**: `true`
+- `name`
+    - **Description**: Specifies how the provider is displayed in the [`/skin set`](https://github.com/Suiranoil/SkinRestorer/wiki/Commands#skin-set) command. Must be unique across all providers.
+    - **Possible Values**: Any non-empty string, except built-in provider names.
+    - **Note**: Custom providers with empty or duplicate names are skipped.
+- `useProviderSignature`
+  - **Description**: When enabled, the skin signature from the custom provider is used instead of being re-signed using MineSkin.
+  - **Possible Values**: `true` (enabled), `false` (disabled).
+  - **Default**: `false`
+- `cache`
+  - **Description**: Specifies the cache settings for the custom provider.
+  - **Default**: `enabled`: `true`, `duration`: `300`
+
+### `yggdrasil`
+
+- **Description**: Fetches skins from a Yggdrasil-compatible authentication server by resolving a username to UUID and retrieving the player's profile.
+- **Additional fields**:
+  - `baseUrl`
+    - **Description**: Base URL of the Yggdrasil server. Used as a fallback for `servicesUrl` and `sessionUrl` if they are not specified.
+    - **Possible Values**: Any valid URL.
+    - **Default**: `""`
+  - `servicesUrl`
+    - **Description**: The services endpoint URL of the Yggdrasil server. If empty, falls back to `baseUrl`.
+    - **Possible Values**: Any valid URL.
+    - **Default**: `""`
+  - `sessionUrl`
+    - **Description**: The session endpoint URL of the Yggdrasil server. If empty, falls back to `baseUrl`.
+    - **Possible Values**: Any valid URL.
+    - **Default**: `""`
+- **Note**: Both `servicesUrl` and `sessionUrl` must be configured (either directly or through `baseUrl`) for the provider to work.
+
+### `authlib-injector`
+
+- **Description**: Fetches skins from an authlib-injector-compatible server. The server's API endpoints are automatically resolved from the base URL.
+- **Additional fields**:
+  - `baseUrl`
+    - **Description**: Base URL of the authlib-injector server.
+    - **Possible Values**: Any valid URL.
+    - **Default**: `""`
+- **Note**: `baseUrl` must be configured for the provider to work.
+
+### `username-url`
+
+- **Description**: Fetches skins from a URL constructed by substituting the player's username into a URL template. The resulting URL should point to a skin image.
+- **Additional fields**:
+  - `urlTemplate`
+    - **Description**: URL template with a `{username}` placeholder that gets replaced with the player's username.
+    - **Possible Values**: Any valid absolute URL containing `{username}`.
+    - **Default**: `""`
+- **Note**: `urlTemplate` must contain `{username}` and be a valid absolute URI for the provider to work.
+
 # Full Configuration Example
 
 ```json
@@ -138,7 +208,7 @@ A complete configuration example is provided [below](#full-configuration-example
   "skinApplyDelayOnJoin": 0,
   "fetchSkinOnFirstJoin": true,
   "forceFirstJoinSkinFetch": false,
-  "firstJoinSkinProvider": "MOJANG",
+  "firstJoinSkinProvider": "mojang",
   "proxy": "proxy.example.com:8080",
   "requestTimeout": 10,
   "providers": {
@@ -156,6 +226,7 @@ A complete configuration example is provided [below](#full-configuration-example
       "enabled": true,
       "name": "web",
       "apiKey": "your_mineskin_api_key_here",
+      "proxyUrlUpload": false,
       "cache": {"enabled": true, "duration": 300}
     },
     "collection": {
@@ -167,7 +238,35 @@ A complete configuration example is provided [below](#full-configuration-example
         {"url": "https://example.com/custom_skin.png", "variant": "classic"}
       ],
       "cache": {"enabled": true, "duration": 604800}
-    }
+    },
+    "custom": [
+      {
+        "type": "yggdrasil",
+        "enabled": true,
+        "name": "my-yggdrasil",
+        "baseUrl": "https://yggdrasil.example.com",
+        "servicesUrl": "https://yggdrasil.example.com/api/services",
+        "sessionUrl": "https://yggdrasil.example.com/api/session",
+        "useProviderSignature": false,
+        "cache": {"enabled": true, "duration": 60}
+      },
+      {
+        "type": "authlib-injector",
+        "enabled": true,
+        "name": "my-authlib",
+        "baseUrl": "https://authlib.example.com",
+        "useProviderSignature": false,
+        "cache": {"enabled": true, "duration": 60}
+      },
+      {
+        "type": "username-url",
+        "enabled": true,
+        "name": "my-skin-server",
+        "urlTemplate": "https://skins.example.com/skin/{username}.png",
+        "useProviderSignature": false,
+        "cache": {"enabled": true, "duration": 300}
+      }
+    ]
   }
 }
 ```
