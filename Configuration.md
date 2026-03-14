@@ -8,34 +8,38 @@ A complete configuration example is provided [below](#full-configuration-example
 - **Default**: `"en_us"`
 - **Possible values**: Refer to the [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21.11-multiloader/common/src/main/resources/assets/skinrestorer/lang).
 
-# `refreshSkinOnJoin`
+# `join`
+
+## `join.refreshSkin`
 
 - **Description**: Determines if the player's skin should be refetched every time they join the server.
 - **Default**: `true`
 - **Possible values**: `true` (enabled), `false` (disabled).
 
-# `skinApplyDelayOnJoin`
+## `join.applyDelay`
 
 - **Description**: Sets a delay (**in server ticks**) before applying a saved skin after a player joins. This may help with compatibility with other mods by waiting until the player is fully loaded.
 - **Default**: `0`
 - **Possible values**: Any non-negative number.
 
-# `fetchSkinOnFirstJoin`
+## `join.autoFetch`
+
+### `join.autoFetch.enabled`
 
 - **Description**: Determines if the server fetches a skin for a player the first time they join (or after a skin reset) based on their username. Only works if no skin is saved yet.
 - **Default**: `true`
 - **Possible values**: `true` (enabled), `false` (disabled).
 - **Note**: This option is relevant only for offline or insecure servers.
 
-# `forceFirstJoinSkinFetch`
+### `join.autoFetch.overrideExisting`
 
-- **Description**: Forces the server to fetch a skin from [`firstJoinSkinProvider`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#firstjoinskinprovider) even when the server is in online mode (when the player already has an official skin). Only applies when [`firstJoinSkinProvider`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#firstjoinskinprovider) is not set to `MOJANG`.
+- **Description**: Forces the server to fetch a skin from [`join.autoFetch.provider`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchprovider) even when the server is in online mode (when the player already has an official skin). Only applies when [`join.autoFetch.provider`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchprovider) is not set to `MOJANG`.
 - **Default**: `false`
 - **Possible values**: `true` (enabled), `false` (disabled).
 
-# `firstJoinSkinProvider`
+### `join.autoFetch.provider`
 
-- **Description**: Specifies which skin provider to use when [`fetchSkinOnFirstJoin`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#fetchskinonfirstjoin) is set to `true`.
+- **Description**: Specifies which skin provider to use when [`join.autoFetch.enabled`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchenabled) is set to `true`.
 - **Default**: `"mojang"`
 - **Possible values**:
   - `"mojang"` (or `MOJANG`)
@@ -44,13 +48,15 @@ A complete configuration example is provided [below](#full-configuration-example
   - Any [custom provider](#providerscustom) name.
 - **Note**: Built-in provider names (`mojang`, `ely.by`, `collection`) are case-insensitive. Custom provider names are case-sensitive.
 
-# `proxy`
+# `request`
+
+## `request.proxy`
 
 - **Description**: Specifies a proxy server address for making HTTP requests.
 - **Possible values**: Any string formatted as `hostname:port`.
 - **Default**: `""`
 
-# `requestTimeout`
+## `request.timeout`
 
 - **Description**: Sets the maximum duration (**in seconds**) that a request for a skin can take before timing out.
 - **Default**: `10`
@@ -104,7 +110,7 @@ A complete configuration example is provided [below](#full-configuration-example
     - **Description**: Specifies the API key for requests to the Mineskin API.
     - **Possible Values**: Any string.
   - `proxyUrlUpload`
-    - **Description**: When enabled, the server downloads the skin image first and uploads it to the Mineskin API, instead of having Mineskin fetch the URL directly. The download will use the configured [`proxy`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#proxy) if set.
+    - **Description**: When enabled, the server downloads the skin image first and uploads it to the Mineskin API, instead of having Mineskin fetch the URL directly. The download will use the configured [`request.proxy`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#requestproxy) if set.
     - **Possible Values**: `true` (enabled), `false` (disabled).
 - **Default**:
   - `enabled`: `true`
@@ -204,13 +210,19 @@ A complete configuration example is provided [below](#full-configuration-example
 ```json
 {
   "language": "en_us",
-  "refreshSkinOnJoin": true,
-  "skinApplyDelayOnJoin": 0,
-  "fetchSkinOnFirstJoin": true,
-  "forceFirstJoinSkinFetch": false,
-  "firstJoinSkinProvider": "mojang",
-  "proxy": "proxy.example.com:8080",
-  "requestTimeout": 10,
+  "join": {
+    "refreshSkin": true,
+    "applyDelay": 0,
+    "autoFetch": {
+      "enabled": true,
+      "overrideExisting": false,
+      "provider": "mojang"
+    }
+  },
+  "request": {
+    "proxy": "proxy.example.com:8080",
+    "timeout": 10
+  },
   "providers": {
     "mojang": {
       "enabled": true,

@@ -78,7 +78,7 @@ Set the skin to an empty state (no skin). This is different from `skin reset` â€
 
 Revert to the player's original skin (from their game profile) and remove the saved custom skin from storage. If the player had no original skin, this will have no effect.
 
-If [automatic skin fetching](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#fetchskinonfirstjoin) is enabled, a new skin will be fetched when the player rejoins the server.
+If [automatic skin fetching](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchenabled) is enabled, a new skin will be fetched when the player rejoins the server.
 
 ```
 /skin reset [<targets>]
