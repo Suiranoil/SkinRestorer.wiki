@@ -16,6 +16,12 @@ A complete configuration example is provided [below](#full-configuration-example
 - **Default**: `true`
 - **Possible values**: `true` (enabled), `false` (disabled).
 
+## `join.skipRefreshProviders`
+
+- **Description**: A list of provider IDs whose skins should not be refetched when a player joins the server. If a player's current skin was set by a provider in this list, the skin refresh is skipped on join. Only applies when [`join.refreshSkin`](#joinrefreshskin) is `true`.
+- **Default**: `[]`
+- **Possible values**: A list of provider ID strings (e.g., `"mojang"`, `"ely.by"`, `"web"`, `"collection"`, or any custom provider name).
+
 ## `join.applyDelay`
 
 - **Description**: Sets a delay (**in server ticks**) before applying a saved skin after a player joins. This may help with compatibility with other mods by waiting until the player is fully loaded.
@@ -212,6 +218,7 @@ A complete configuration example is provided [below](#full-configuration-example
   "language": "en_us",
   "join": {
     "refreshSkin": true,
+    "skipRefreshProviders": ["web", "collection"],
     "applyDelay": 0,
     "autoFetch": {
       "enabled": true,
