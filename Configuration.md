@@ -68,6 +68,12 @@ A complete configuration example is provided [below](#full-configuration-example
 - **Default**: `10`
 - **Possible values**: Any positive integer.
 
+## `request.userAgent`
+
+- **Description**: Sets a custom User-Agent header for outgoing HTTP requests.
+- **Default**: `""`
+- **Possible values**: Any string.
+
 # `providers`
 
 **Provider Fields**:
@@ -228,7 +234,8 @@ A complete configuration example is provided [below](#full-configuration-example
   },
   "request": {
     "proxy": "proxy.example.com:8080",
-    "timeout": 10
+    "timeout": 10,
+    "userAgent": "SkinRestorer/1.0"
   },
   "providers": {
     "mojang": {
