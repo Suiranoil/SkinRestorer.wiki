@@ -39,20 +39,20 @@ A complete configuration example is provided [below](#full-configuration-example
 
 ### `join.autoFetch.overrideExisting`
 
-- **Description**: Forces the server to fetch a skin from [`join.autoFetch.provider`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchprovider) even when the server is in online mode (when the player already has an official skin). Only applies when [`join.autoFetch.provider`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchprovider) is not set to `MOJANG`.
+- **Description**: Forces the server to fetch a skin using [`join.autoFetch.providers`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchproviders) even when the server is in online mode (when the player already has an official skin).
 - **Default**: `false`
 - **Possible values**: `true` (enabled), `false` (disabled).
 
-### `join.autoFetch.provider`
+### `join.autoFetch.providers`
 
-- **Description**: Specifies which skin provider to use when [`join.autoFetch.enabled`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchenabled) is set to `true`.
-- **Default**: `"mojang"`
-- **Possible values**:
+- **Description**: Specifies the list of skin providers to try when [`join.autoFetch.enabled`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#joinautofetchenabled) is set to `true`. Providers are tried in order - if one fails to return a skin, the next one is attempted as a fallback. The first successful fetch wins.
+- **Default**: `["mojang"]`
+- **Possible values**: A list of provider ID strings. Each entry can be:
   - `"mojang"` (or `MOJANG`)
   - `"ely.by"` (or `ely_by`, `ELY.BY`, `ELY_BY`)
   - `"collection"` (or `COLLECTION`)
   - Any [custom provider](#providerscustom) name.
-- **Note**: Built-in provider names (`mojang`, `ely.by`, `collection`) are case-insensitive. Custom provider names are case-sensitive.
+- **Note**: Built-in provider names (`mojang`, `ely.by`, `collection`) are case-insensitive. Custom provider names are case-sensitive. Only providers that accept a username are supported; others are skipped.
 
 # `request`
 
@@ -229,7 +229,7 @@ A complete configuration example is provided [below](#full-configuration-example
     "autoFetch": {
       "enabled": true,
       "overrideExisting": false,
-      "provider": "mojang"
+      "providers": ["mojang", "ely.by"]
     }
   },
   "request": {
