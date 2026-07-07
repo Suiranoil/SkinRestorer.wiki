@@ -8,6 +8,15 @@ A complete configuration example is provided [below](#full-configuration-example
 - **Default**: `"en_us"`
 - **Possible values**: Refer to the [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21.11-multiloader/common/src/main/resources/assets/skinrestorer/lang).
 
+# `storage`
+
+## `storage.location`
+
+- **Description**: Determines where the skins set by players are stored. With `"world"`, skins are stored inside each world save, so every world has its own skins. With `"global"`, skins are stored in `./config/skinrestorer/saved_skins/` and are shared across all worlds, so skins persist when a singleplayer/LAN host switches worlds.
+- **Default**: `"world"`
+- **Possible values**: `"world"`, `"global"`.
+- **Note**: Requires a server restart to apply changes. Existing skins are not migrated when switching locations.
+
 # `join`
 
 ## `join.refreshSkin`
@@ -222,6 +231,9 @@ A complete configuration example is provided [below](#full-configuration-example
 ```json
 {
   "language": "en_us",
+  "storage": {
+    "location": "world"
+  },
   "join": {
     "refreshSkin": true,
     "skipRefreshProviders": ["web", "collection"],
