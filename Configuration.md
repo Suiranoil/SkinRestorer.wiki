@@ -133,6 +133,9 @@ A complete configuration example is provided [below](#full-configuration-example
   - `proxyUrlUpload`
     - **Description**: When enabled, the server downloads the skin image first and uploads it to the Mineskin API, instead of having Mineskin fetch the URL directly. The download will use the configured [`request.proxy`](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#requestproxy) if set.
     - **Possible Values**: `true` (enabled), `false` (disabled).
+  - `allowedDomains`
+    - **Description**: Restricts which domains players can use with this provider. When the list is empty, all URLs are allowed. When it has at least one entry, only `http(s)` URLs whose domain matches an entry are accepted. An entry matches the domain exactly; prefix an entry with `*.` to match all subdomains instead (e.g. `*.imgur.com` matches `i.imgur.com` but not `imgur.com` itself, so list both if needed). Matching is case-insensitive.
+    - **Possible Values**: A list of domain names, e.g. `["minecraft.wiki", "imgur.com", "*.imgur.com"]`.
 - **Default**:
   - `enabled`: `true`
   - `name`: `"web"`
@@ -140,6 +143,7 @@ A complete configuration example is provided [below](#full-configuration-example
   - `cache.duration`: `300`
   - `apiKey`: `""`
   - `proxyUrlUpload`: `false`
+  - `allowedDomains`: `[]`
 
 ## `providers.collection`
 
@@ -267,6 +271,7 @@ A complete configuration example is provided [below](#full-configuration-example
       "name": "web",
       "apiKey": "your_mineskin_api_key_here",
       "proxyUrlUpload": false,
+      "allowedDomains": [],
       "cache": {"enabled": true, "duration": 300}
     },
     "collection": {
