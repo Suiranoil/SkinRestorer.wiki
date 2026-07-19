@@ -43,7 +43,7 @@ Uses [mineskin api](https://mineskin.org/) under the hood.
 
 ## `collection`
 
-Apply a random skin from the configured collection pool. A seed value is used to select the skin, allowing the same skin to be applied consistently when using the same seed.
+Apply a skin from the configured collection pool. If the entered value matches the name of a named collection entry, that skin is applied. Otherwise, the value is used as a seed to select the skin, allowing the same skin to be applied consistently when using the same seed.
 
 **Note**: This provider is disabled by default and will not appear in the command unless enabled in the configuration.
 
@@ -52,7 +52,7 @@ Apply a random skin from the configured collection pool. A seed value is used to
 ```
 
 - **Parameters**
-  - `<seed>`: Any string used to deterministically select a skin from the collection. The same seed will always select the same skin.
+  - `<seed>`: The name of a named collection entry (names are suggested in the command's tab-completion), or any string used to deterministically select a skin from the collection. The same seed will always select the same skin.
   - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is applied to the player executing the command.
 
 # `skin refresh`

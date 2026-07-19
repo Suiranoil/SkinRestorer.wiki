@@ -146,14 +146,16 @@ A complete configuration example is provided [below](#full-configuration-example
 - **Description**: Configuration for the Collection skin provider. Allows serving skins from local files or URLs. Uses the Mineskin API under the hood to convert skin files/URLs into game skin data.
 - **Additional fields**
   - `sources`
-    - **Description**: List of skin sources to use as the collection pool. Skins are randomly selected from this list.
+    - **Description**: List of skin sources to use as the collection pool. Skins are randomly selected from this list, or picked directly by name if the source has one.
     - **Possible Values**:
       - **File source** (local file):
         - `path`: Path to the skin image file relative to the config directory.
         - `variant`: Skin variant type. `classic` (standard) or `slim` (slim arms).
+        - `name`: (Optional) A unique name for this skin. Players can select it directly with `/skin set collection <name>`; named skins appear in the command's tab-completion. Names are case-sensitive.
       - **URL source** (remote):
         - `url`: URL to the skin image.
         - `variant`: Skin variant type. `classic` (standard) or `slim` (slim arms).
+        - `name`: (Optional) A unique name for this skin. Players can select it directly with `/skin set collection <name>`; named skins appear in the command's tab-completion. Names are case-sensitive.
 - **Default**:
   - `enabled`: `false`
   - `name`: `"collection"`
