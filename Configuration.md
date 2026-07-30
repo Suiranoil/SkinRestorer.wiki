@@ -8,6 +8,32 @@ A complete configuration example is provided [below](#full-configuration-example
 - **Default**: `"en_us"`
 - **Possible values**: Refer to the [supported languages](https://github.com/Suiranoil/SkinRestorer/tree/1.21.11-multiloader/common/src/main/resources/assets/skinrestorer/lang).
 
+# `command`
+
+Controls who is allowed to change skins with the [`/skin` command](https://github.com/Suiranoil/SkinRestorer/wiki/Commands). These options never affect `/skin config reload`, which always stays available to server owners, and they never affect automatic skin restoring or [automatic skin fetching](#joinautofetchenabled) on join.
+
+Changes to this section apply immediately after `/skin config reload` - no server restart or reconnect is required.
+
+## `command.enabled`
+
+- **Description**: Determines if the skin-changing subcommands (`set`, `clear`, `reset`, `refresh`) are available at all. When disabled, they are hidden from everyone, including the server console and command blocks, and skins can only be set automatically on join.
+- **Default**: `true`
+- **Possible values**: `true` (enabled), `false` (disabled).
+
+## `command.permissionLevel`
+
+- **Description**: Sets the minimum permission level required to use the skin-changing subcommands. Use `2` to allow only operators (and command blocks) to change skins, while players cannot.
+- **Default**: `0`
+- **Possible values**: `0` (everyone), `1` (moderators), `2` (gamemasters, also used by command blocks), `3` (admins), `4` (owners).
+- **Note**: Permission-managing mods such as LuckPerms can override these checks.
+
+## `command.targetsPermissionLevel`
+
+- **Description**: Sets the minimum permission level required to use the optional `[<targets>]` argument, which changes the skins of other players instead of your own.
+- **Default**: `2`
+- **Possible values**: Same as [`command.permissionLevel`](#commandpermissionlevel).
+- **Note**: This is checked in addition to [`command.permissionLevel`](#commandpermissionlevel), so setting it lower than that option has no effect.
+
 # `storage`
 
 ## `storage.location`
@@ -237,6 +263,11 @@ A complete configuration example is provided [below](#full-configuration-example
 ```json
 {
   "language": "en_us",
+  "command": {
+    "enabled": true,
+    "permissionLevel": 0,
+    "targetsPermissionLevel": 2
+  },
   "storage": {
     "location": "world"
   },

@@ -1,5 +1,7 @@
 **Note**: This page assumes you are using the default configuration. Some commands may behave differently if the configuration has been customized.
 
+By default every player can change their own skin, and the optional `[<targets>]` argument is limited to server operators. Both of these can be restricted, or the skin-changing commands disabled entirely, with the [`command` configuration section](https://github.com/Suiranoil/SkinRestorer/wiki/Configuration#command).
+
 # `skin set`
 
 ## `mojang`
