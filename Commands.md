@@ -40,7 +40,7 @@ Uses [mineskin api](https://mineskin.org/) under the hood.
 
 - **Parameters**
   - `(classic|slim)`: Type of the skin model (`classic` for Steve model, `slim` for Alex model).
-  - `"<url>"`: URL pointing to the skin image file (ensure it follows Minecraft's skin size and format requirements). **Double quotes are mandatory!**
+  - `<url>`: URL pointing to the skin image file (ensure it follows Minecraft's skin size and format requirements). You can paste the URL directly and press Enter; the server accepts it with or without quotes. A vanilla client may mark an unquoted URL as invalid while typing; press Tab after pasting to add quotes and enable normal target completion and syntax highlighting.
   - `[<targets>]`: (Optional, for server operators) Specify one or more players to apply the skin to. If not provided, the skin is applied to the player executing the command.
 
 ## `collection`
